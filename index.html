@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentDeck · 助手目录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1a232a;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;--line:#e5e9eb;--ink:#125d50;--muted:#69747f}button,input,select,a{font:inherit;color:inherit}button,a{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;cursor:pointer;border:1px solid #dce1e4;background:white;padding:7px 13px;border-radius:7px;font-weight:500;white-space:nowrap;transition:.15s}button:hover,a:hover{background:#f4f7f7;border-color:#bccac6}button:disabled{opacity:.52;cursor:default}.primary{background:#125d50;color:white;border-color:#125d50;box-shadow:inset 0 1px #ffffff21,0 1px 2px #0c43322b}.primary:hover{background:#094b40}.bare{border-color:transparent;background:none;color:#56616c}svg{vertical-align:middle;flex:none;width:17px;height:17px}
+aside{position:fixed;inset:0 auto 0 0;width:238px;background:#f6f8f8;border-right:1px solid var(--line);padding:28px 16px;display:flex;flex-direction:column;overflow:auto}.brand{font-size:21px;font-weight:670;letter-spacing:-.8px;padding:0 12px 34px;display:flex;gap:10px;align-items:center}.brand svg{width:29px;height:30px}.nav button{justify-content:start;width:100%;border:none;gap:12px;background:none;padding:10px 13px;color:#49545f;margin:1px 0}.nav button:hover{background:#eaeff0}.nav button.sel{color:#104f44;background:#e1eeea;font-weight:600}.nav em{font-style:normal;margin-left:auto;color:#687784;font-size:12px}.eyebrow{margin:30px 12px 10px;font-size:12px;color:#78838d;letter-spacing:1px}.dot{width:7px;height:7px;border-radius:50%;background:#aeb7c0;display:inline-block;flex:none}.green{background:#179878}.orange{background:#cd8b31}#hosts .dot{margin-left:5px;margin-right:5px}#account{margin-top:auto;padding-top:38px}#account button{border-top:1px solid var(--line);border-radius:0;padding-top:18px}main{margin-left:238px}.crumb{height:68px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:0 40px;font-size:13px}.crumb span,.quiet,small,p{color:var(--muted)}.crumb i{color:#bec4ca;font-style:normal}.push{margin-left:auto}.inner{max-width:1450px;padding:40px clamp(24px,4vw,72px);margin:auto}.row,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.6px;font-weight:650}h2{font-size:21px}h3{font-size:15px}p{margin-top:6px}small{font-size:12px}.toolbar{margin:32px 0 18px;gap:8px}.seg{display:flex;gap:3px;background:#f2f4f5;padding:4px;border-radius:9px}.seg button{background:none;border:none;color:#5b6670;padding:6px 13px;font-size:13px}.seg button.sel{background:white;color:#192b2b;box-shadow:0 1px 3px #243c4526}.seg span{font-size:12px;opacity:.76}.search{border:1px solid #dfe4e6;display:flex;align-items:center;border-radius:8px;padding:8px 11px;gap:8px;color:#7d8993}.search input{border:none;outline:none;width:178px;color:#242e36}.search:focus-within{border-color:#339780}.sheet{border:1px solid var(--line);border-radius:12px;overflow:hidden}table{border-collapse:collapse;width:100%;text-align:left}th{font-size:12px;font-weight:500;color:#6a7581;background:#f8fafa;padding:12px 18px}td{padding:15px 18px;border-top:1px solid #edf0f1;vertical-align:middle}td:last-child,th:last-child{text-align:right}td button,td a{font-size:13px}td small{display:block;margin-top:2px}tr:hover td{background:#fcfdfd}.identity{display:flex;align-items:center;gap:12px;word-break:break-word}.avatar{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}.avatar svg{width:21px;height:21px}.mono{font:12px/1.5 Consolas,monospace;color:#60707e;overflow-wrap:anywhere}.status{font-size:13px;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}.footer{padding:15px 0;color:#79838c;font-size:12px}.empty{padding:48px 22px;text-align:center}.notice{background:#f0f7f5;border:1px solid #dbeae6;padding:16px;border-radius:10px;margin:18px 0;overflow-wrap:anywhere}.warn{background:#fff8ec;border-color:#f3e1c1}.bad{color:#aa432b}.field{display:block;font-size:13px;font-weight:600;margin:22px 0 7px}dialog{padding:0;border:none;color:inherit;position:fixed;margin:0 0 0 auto;inset:0;width:min(470px,100%);height:100dvh;max-width:100%;max-height:100dvh;box-shadow:-8px 0 40px #17262c12}dialog::backdrop{background:#14263352}#detail{padding:30px}dialog select,dialog input{width:100%;padding:10px;border:1px solid #cfd9da;border-radius:7px;background:white}dialog button,dialog a{white-space:normal}.rule{border-top:1px solid var(--line);margin:24px 0}.entry{padding:18px 20px;border-bottom:1px solid var(--line)}.entry:last-child{border:none}.stack{display:grid;gap:10px}.stack button{justify-content:start;text-align:left;padding:13px}.stack button.sel{border-color:#287e6c;background:#eff8f5}#error:not(:empty){padding:12px;background:#fff0eb;margin:14px 0;border-radius:8px}#mobile{display:none}
+@media(max-width:1120px){aside{width:194px;padding:22px 10px}main{margin-left:194px}td,th{padding:13px 11px}.inner{padding:30px 22px}.group{display:none}}
+@media(max-width:860px){aside{display:none}main{margin:0}#mobile{display:block;max-width:48vw;border:0;background:white}.crumb{height:54px;padding:0 16px}.crumb>span,.crumb>i,.crumb>b{display:none}.inner{padding:24px 16px}h1{font-size:23px}.toolbar{margin-top:22px}.search,.search input{width:100%}.seg{width:100%;justify-content:space-evenly}.seg button{padding:6px 9px}thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid var(--line);padding:10px 12px}tr:first-child{border:none}td{border:0;padding:5px 0;min-width:0}td:nth-child(2){grid-row:2;grid-column:1}.group{display:none}td:nth-child(4){text-align:right}td:last-child{grid-column:2;grid-row:2}.mono{font-size:11px}}
+</style>
+<aside><div class="brand"><svg viewBox="0 0 32 32" fill="#126251"><path d="M1 9 16 1l15 8-15 8zM1 16l5-2.6L16 19l10-5.6 5 2.6-15 8zM1 23l5-2.6L16 26l10-5.6 5 2.6-15 8z"/></svg>AgentDeck</div><div class="nav" id="nav"></div><div class="eyebrow">OpenBot 服务器</div><div class="nav" id="hosts"></div><div class="nav" id="account"></div></aside>
+<main><div class="crumb"><select id="mobile" aria-label="导航" onchange="go(this.value)"></select><span>工作区</span><i>/</i><b id="trail"></b><div class="push status" id="sync"></div><button class="bare" onclick="act('refresh')" id="refresh">刷新</button></div><div class="inner"><div id="error" class="bad"></div><div id="heading"></div><div id="notice"></div><div id="filters" class="row toolbar"><div class="seg" id="seg"></div><label class="search"><span id="lens"></span><input id="query" placeholder="搜索助手、服务器或 Bot" oninput="rows()"></label></div><div id="content"></div></div></main>
+<dialog id="drawer"><div id="detail"></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const paths=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M3 4h18v6H3zM3 14h18v6H3zM7 7h1M7 17h1','M4 5v5h5M4 10a9 9 0 1 1 1 7M12 7v6l4 2','M2 10 22 3l-5 18-6-6-4 3 1-5 8-6-10 5z','M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0','M4 7h16v13H4zM12 3v4M8 12v2M16 12v2M1 12v3M23 12v3','M4 12l8-9 8 9-8 9zM4 12h16M12 3v18','M2 9l10-6 10 6-10 6zM3 14l9 6 9-6','M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10']
+const icon=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>'
+const btn=(title,fn,cl='',disabled=false)=>'<button class="'+cl+'" onclick="'+esc(fn)+'" '+(disabled?'disabled':'')+'>'+title+'</button>'
+const link=(url,label)=>'<a class="primary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
+const dot=(color='')=>'<i class="dot '+color+'"></i>', badge=(label,color)=>'<span class="status">'+dot(color)+esc(label)+'</span>'
+const set=(id,v)=>{if($(id).dataset.last!==v){$(id).innerHTML=v;$(id).dataset.last=v}}
+const names=['助手目录','服务器','事件记录','Telegram 设置','同群名录'],modes={watch:'仅观察',ask:'被 @ 时回复',talk:'限轮讨论',off:'已暂停'}
+let s,page=0,filter=0,server='',list=[],selected,busy=false,loading=false,lastPending=''
+$('lens').innerHTML=icon(4)
+function go(n){n=Number(n);page=n<5?n:0;server=n>=5?s.servers[n-5].name:'';filter=0;$('query').value='';history.replaceState(null,'',server?'#server='+encodeURIComponent(server):page===4?'#roster':'/');render()}
+function render(){
+let online=s.servers.filter(x=>x.health==='在线').length
+list=s.servers.flatMap((v,i)=>v.items.map(a=>({...a,server:v.name,b:s.bots.find(b=>b.agent===a.id),i})))
+for(const b of s.bots)if(!list.some(a=>a.id===b.agent))list.push({id:b.agent,name:b.name,server:b.server,b,i:0,missing:true})
+set('nav',[0,4,1,2].map(i=>btn(icon(i===4?7:i)+names[i],'go('+i+')',page===i&&!server?'sel':'')).join(''))
+set('hosts',s.servers.map((v,i)=>btn(dot(v.health==='在线'?'green':v.health==='检测中'?'orange':'')+esc(v.name)+'<em>'+(v.health==='在线'?v.items.length:v.health==='离线'?'离线':v.health==='检测中'?'…':'待检查')+'</em>','go('+(i+5)+')',server===v.name?'sel':'')).join(''))
+set('account',btn(icon(3)+names[3],'go(3)',page===3?'sel':''))
+set('mobile',[...names,...s.servers.map(v=>v.name)].map((v,i)=>'<option value="'+i+'">'+esc(v)+'</option>').join(''))
+$('mobile').value=server?s.servers.findIndex(x=>x.name===server)+5:page
+$('trail').textContent=names[page]
+set('sync',badge(s.scanning?'检测中':online+' / '+s.servers.length+' 台在线',online?'green':''))
+$('refresh').disabled=!!s.scanning
+const desc=['选择一位助手，为它创建独立的 Telegram 机器人。','自动检测已登记的服务器，每两分钟更新一次。','仅记录交互时间和回复关系，不保存消息正文。','管理机器人负责开户，群消息由各自的连接器接收。','在群内发送「@机器人 获取群列表」即可查看分工。Telegram 简介公开可见，编辑能力后可单独发布。']
+set('heading','<div class="row"><div><h1>'+esc(server||names[page])+'</h1><p>'+desc[page]+'</p></div>'+(!page?btn('＋　创建机器人','pick()','primary'):'')+'</div>')
+$('filters').style.display=page?'none':'flex'
+const p=s.pending
+let msg=''
+if(p.step==='pair')msg=link(p.url,'前往 Telegram 点击开始')
+if(p.step==='confirm')msg=esc(p.who)+' · '+Number(p.user)+'　'+btn('确认是我',"act('confirm',{user:"+Number(p.user)+"})",'primary')
+if(p.step==='create')msg='<b>'+esc(p.name)+'</b> · 保留用户名 @'+esc(p.username)+'　'+link(p.url,'在 Telegram 确认创建')
+if(p.step==='bind')msg=p.failure?esc(p.failure)+' '+btn('重试绑定',"act('bind',{id:"+Number(p.child)+"})"):'正在自动绑定…'
+if(p.agent)lastPending=p.agent
+let added=s.bots.find(x=>x.agent===lastPending&&!x.room)
+set('notice',msg?'<div class="notice row">'+msg+btn('取消流程',"act('cancel')")+'</div>':added?'<div class="notice row">已绑定 '+esc(added.name)+invite(added)+'</div>':(!s.ready||!s.owner)&&page!==3?'<div class="notice warn row">'+esc(s.error||'请先完成 Telegram 配对')+btn('查看设置','go(3)')+'</div>':'')
+rows()
+}
+function invite(b){return link('https://t.me/'+b.username+'?startgroup=deck','选择群组')}
+function rows(){
+const pool=list.filter(a=>!server||server===a.server),v=s.servers.find(x=>x.name===server)
+let html=''
+if(!page){
+const match=(a,i)=>!i||(i===1?!a.b:!!a.b)
+set('seg',['全部','待创建','已绑定'].map((n,i)=>btn(n+' <span>'+pool.filter(a=>match(a,i)).length+'</span>','filter='+i+';rows()',filter===i?'sel':'')).join(''))
+const q=$('query').value.trim().toLowerCase()
+const items=pool.filter(a=>match(a,filter)&&[a.server,a.name,a.b?.username,a.b?.display,a.b?.title].join(' ').toLowerCase().includes(q))
+html='<table><thead><tr><th>助手 / 服务器</th><th>Telegram 账号</th><th class="group">所在群组</th><th>回复模式</th><th>操作</th></tr></thead><tbody>'
+for(const a of items){
+const b=a.b,j=list.indexOf(a),k=Array.from(a.name).reduce((n,c)=>n+c.codePointAt(0),0)%4
+const color=['#dff1eb;color:#13715f','#e6edfa;color:#426eac','#f7ebdc;color:#a4652e','#eeeafa;color:#7055ac'][k]
+html+='<tr><td><div class="identity"><div class="avatar" style="background:'+color+'">'+icon(5+k)+'</div><div><b>'+esc(a.name)+'</b><small>'+esc(a.server)+(b?' · '+esc(b.state):'')+'</small></div></div></td><td class="mono">'+(b?(b.display?'<b>'+esc(b.display)+'</b><small>@'+esc(b.username)+'</small>':'@'+esc(b.username)):'—')+'</td><td class="group">'+esc(b?b.title||'待入群':'—')+'</td><td>'+(b?badge(a.missing?'助手未连接':modes[b.mode],a.missing?'orange':b.mode==='off'?'':'green'):'<span class="quiet">未创建</span>')+'</td><td>'+(b?btn('管理　›','manage('+b.id+')','bare'):btn('创建机器人','openNew('+j+')'))+'</td></tr>'
+}
+html+='</tbody></table>'
+if(!items.length)html+='<div class="empty">'+esc(v&&v.health!=='在线'?v.health+' · 请在服务器页检查连接':q||filter?'没有符合条件的助手':'暂未发现已授权助手，请检查本地脚本权限。')+'</div>'
+}else if(page===1){
+html=s.servers.map((v,i)=>'<div class="entry row"><div><h3>'+esc(v.name)+'</h3><p>'+esc(v.health==='在线'?v.items.length+' 位已授权助手':v.health==='离线'?'Tailscale 离线，设备上线后自动重试':v.health)+'</p></div><div class="tools">'+badge(v.health==='在线'?'在线':v.health==='离线'?'离线':'待检查',v.health==='在线'?'green':'')+btn('查看助手','go('+(i+4)+')')+'</div></div>').join('')
+}else if(page===4){
+const rooms=new Map()
+for(const b of s.bots.filter(x=>x.room&&!x.agent.startsWith('external:'))){
+if(!rooms.has(b.room))rooms.set(b.room,[])
+rooms.get(b.room).push(b)
+}
+for(const bots of rooms.values()){
+html+='<div class="entry row" style="background:#f6f8f8"><h3>'+esc(bots[0].title)+'</h3><small>'+bots.length+' 位机器人</small></div>'
+for(const b of bots)html+='<div class="entry"><div class="row"><div><b>'+esc(b.name)+'</b>　<span class="mono">@'+esc(b.username)+'</span><p>'+esc(b.server)+' · '+esc(modes[b.mode])+' · '+esc(b.card.source)+'</p></div>'+'<div class="tools">'+btn('改名','renameBot('+b.id+')')+btn('编辑能力','editCard('+b.id+')')+btn('发布到 Telegram','publishCard('+b.id+')')+'</div>'+'</div><div class="tools" style="margin-top:14px;gap:7px">'+b.card.tags.map(t=>'<span style="background:#edf5f3;color:#1a6155;border-radius:5px;padding:4px 10px;font-size:13px">'+esc(t)+'</span>').join('')+'</div><p>'+esc(b.card.detail)+'</p></div>'
+}
+if(!html)html='<div class="empty">机器人绑定助手并加入群组后，将在此显示。</div>'
+}else if(page===2){
+html=s.events.map(e=>'<div class="entry row"><div><b>'+esc(e.kind)+'</b><p>'+esc(e.actor)+' · @'+esc(e.username)+(e.parent?' · 回复 #'+e.parent:'')+'</p></div><small>'+new Date(e.at*1000).toLocaleString('zh-CN')+'</small></div>').join('')||'<div class="empty">暂无事件</div>'
+}else html='<div class="entry"><h3>管理机器人</h3><p>'+esc(s.error||'@'+s.username)+' · '+(s.ready?'托管已开启':'请开启 Bot Management')+'</p>'+(!s.ready?link('https://t.me/BotFather','打开 BotFather'):'')+'</div><div class="entry"><h3>配对账号</h3><p>'+(s.owner?'已验证 · '+Number(s.owner):btn('配对本人账号',"act('pair')",'primary'))+'</p></div>'
+set('content','<div class="sheet" style="margin-top:'+(page?30:0)+'px">'+html+'</div>'+(!page?'<div class="footer row"><span>找不到助手？请在对应助手的权限中开启「本地脚本」，再点刷新。</span><span>每 2 分钟自动检测</span></div>':''))
+}
+const drawer=$('drawer')
+function show(title,body){
+$('detail').innerHTML='<div class="row"><h2>'+title+'</h2>'+btn('关闭','drawer.close()','bare')+'</div><div class="rule"></div>'+body+'<p class="bad" id="problem"></p>'
+if(!drawer.open)drawer.showModal()
+}
+function pick(){show('选择要接入的助手','<div class="stack">'+(list.map((a,i)=>!a.b&&(!server||server===a.server)?btn(esc(a.server)+'　/　<b>'+esc(a.name)+'</b>','openNew('+i+')'):'').join('')||'<p>当前在线的助手均已绑定或还在检测中。</p>')+'</div>')}
+function openNew(i){
+const a=list[i];if(!a||a.b)return
+selected=a
+const available=s.bots.filter(b=>b.agent.startsWith('external:'))
+show('创建 Telegram 机器人','<h3>'+esc(a.server)+'　/　'+esc(a.name)+'</h3><p>该助手将使用独立的 Telegram 身份。'+(a.server==='本机'?'在 Windows 运行。':'已启用独立运行的服务器会自动保存此机器人的专用凭据，服务器管理员可读取。')+'</p><label class="field" for="accountChoice">Telegram 账号</label><select id="accountChoice" onchange="preview()"><option value="new">新建机器人</option>'+available.map(b=>'<option value="'+b.id+'">复用 @'+esc(b.username)+'</option>').join('')+'</select><div id="newUser"><label class="field" for="username">机器人用户名</label><input id="username" maxlength="32" oninput="preview()" value="Deck_'+crypto.randomUUID().slice(0,8)+'_bot"><p>可修改，需以 bot 结尾。</p></div><div class="notice" id="preview"></div><button class="primary" id="create" onclick="create()"></button><p>绑定后默认仅观察。你可以在「管理」中设置回复权限。</p>')
+preview()
+}
+function preview(){
+const b=s.bots.find(b=>String(b.id)===$('accountChoice').value),u=$('username').value.trim()
+$('newUser').hidden=!!b
+$('preview').textContent=!s.ready||!s.owner?'请先完成 Telegram 配对。':s.pending.step?'请先完成或取消首页的待处理流程。':b?'将关联 @'+b.username+'，保留已有群组。':'在 Telegram 中保留 @'+u+' 并确认创建。返回本页后，点击「选择群组」完成入群。'
+$('create').textContent=b?'确认关联':'去 Telegram 创建机器人 ↗'
+$('create').disabled=!s.ready||!s.owner||!!s.pending.step||(!b&&!/^[a-z][a-z0-9_]{1,28}bot$/i.test(u))
+}
+async function create(){
+if(busy)return
+const a=selected,b=s.bots.find(x=>String(x.id)===$('accountChoice').value),dest={agent:a.id,expected:a.name,server:a.server}
+const tab=b?null:window.open('about:blank','_blank')
+if(tab){tab.opener=null;tab.document.body.innerText='正在核对目标助手…'}
+const d=b?await act('associate',{...dest,id:b.id,username:b.username,room:b.room}):await act('create',{...dest,username:$('username').value.trim()})
+if(d?.pending?.url&&tab)tab.location.replace(d.pending.url);else if(tab)tab.close()
+}
+function publishCard(id){
+const b=s.bots.find(x=>x.id===id)
+if(confirm('覆盖 @'+b.username+' 的 Telegram 公开简介和详细介绍？所有人都能看到。\n\n'+b.preview.join('\n\n')))act('publish',{id,agent:b.agent,room:b.room,preview:b.preview})
+}
+function editCard(id){
+const b=s.bots.find(x=>x.id===id)
+selected=b
+show('编辑公开能力','<h3>'+esc(b.name)+' · '+esc(b.title)+'</h3><p>选 1 至 5 项。保存后，同群机器人下次回答时就能看到。</p><div class="rule"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+s.tags.map((t,i)=>'<label><input style="width:auto;accent-color:#125d50" type="checkbox" value="'+i+'" '+(b.card.tags.includes(t)?'checked':'')+'> '+esc(t)+'</label>').join('')+'</div><div class="rule"></div>'+btn('保存能力','saveCard()','primary'))
+}
+function saveCard(){
+const b=selected,tags=[...drawer.querySelectorAll('input:checked')].map(x=>s.tags[Number(x.value)])
+act('card',{id:b.id,agent:b.agent,room:b.room,tags})
+}
+function renameBot(id){
+const b=s.bots.find(x=>x.id===id)
+show('修改 Telegram 显示名','<h3>@'+esc(b.username)+'</h3><p>'+esc(b.server)+' · '+esc(b.name)+'</p><label class="field" for="displayName">新显示名</label><input id="displayName" maxlength="64" required value="'+esc(b.display)+'"><p>群成员会看到新名称。@用户名、助手名和群绑定保持不变。</p><div class="rule"></div><div class="tools">'+btn('保存到 Telegram','saveName()','primary')+btn('返回','manage('+id+')')+'</div>')
+const el=$('displayName')
+el.focus();el.select()
+window.saveName=()=>{if(el.reportValidity())act('rename',{id:b.id,username:b.username,previous:b.display,name:el.value})}
+el.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();window.saveName()}}
+}
+function enableNode(id){
+const b=s.bots.find(x=>x.id===id)
+if(confirm('为 '+b.server+' 安装自启连接器，并将本机管理的该服务器各机器人专用凭据传至该机？服务器管理员可以读取。'))act('deploy',{id,agent:b.agent})
+}
+function manage(id){
+const b=s.bots.find(x=>x.id===id)
+let body='<h3>'+esc(b.server)+'　/　'+esc(b.name)+'</h3><p>@'+esc(b.username)+'</p><div class="notice">'+esc(b.title||'尚未入群')+' · '+esc(s.now-b.tick>110&&b.mode!=='off'?'连接器未响应':b.note)+'</div>'
+body+='<div class="row entry"><div><small>连接器所在设备</small><b>'+esc(b.node)+' · '+esc(b.state)+'</b></div>'+(b.canDeploy?btn('启用独立运行','enableNode('+id+')'):'')+'</div>'
+if(b.state==='配置待同步')body+='<p>等待设备确认。离线期间仍按旧权限运行。</p>'
+body+='<div class="row entry"><div><small>Telegram 显示名</small><b>'+esc(b.display||'等待读取')+'</b></div>'+btn('改名','renameBot('+id+')')+'</div>'
+if(!b.room&&b.mode!=='off')body+=invite(b)
+if(b.agent.startsWith('external:'))body+=btn('选择助手并复用此账号','pick()')
+else{
+body+='<div class="stack">'
+for(const [m,desc] of Object.entries({watch:'只记录可见消息事件，不发言。',ask:'配对人和同群已接入的问答机器人可直接 @ 提问。其他成员可打招呼、查名录。回答对群内所有人可见。首次启用时会向助手请求一次公开能力标签。',talk:'配对人发起议题，每个模型最多发言两次。',off:'停止这个机器人的收发。'})){
+if(m==='talk'&&!b.agent.startsWith('ollama:'))continue
+body+=btn('<div><b>'+modes[m]+(m===b.mode?'　✓':'')+'</b><p>'+desc+'</p></div>',"mode("+id+",'"+m+"')",m===b.mode?'sel':'',!b.room&&['ask','talk'].includes(m))
+}
+body+='</div>'
+if(b.mode==='ask')body+='<div class="notice mono">@'+esc(b.username)+' 获取群列表</div>'
+}
+if(b.room)body+='<div class="rule"></div><h3>同群公开能力</h3><p>'+b.card.tags.map(esc).join(' · ')+'</p><br>'+btn('编辑能力','editCard('+id+')');show('管理机器人',body)
+}
+function mode(id,mode){
+if(['ask','talk'].includes(mode)&&!confirm('确认允许该助手向群内公开回复？请使用权限和历史记录适合公开问答的助手。'))return
+act('mode',{id,mode})
+}
+async function act(op,args={}){
+if(busy||(!op&&loading))return
+if(op){busy=true;drawer.inert=true;$('error').textContent=''}else loading=true
+try{
+const r=await fetch('/api',{method:op?'POST':'GET',headers:{'X-Deck':'1','Content-Type':'application/json'},body:op?JSON.stringify({op,...args}):undefined})
+const d=await r.json();if(!r.ok)throw Error(d.problem||'请求失败')
+if(!op&&busy)return
+if(op)drawer.close()
+s=d
+if(!window.started){window.started=true;if(location.hash==='#roster')page=4;const n=new URLSearchParams(location.hash.slice(1)).get('server');if(s.servers.some(x=>x.name===n))server=n}
+render()
+const ticket=new URLSearchParams(location.hash.slice(1)).get('enroll')
+if(ticket&&!drawer.open&&!s.pending.step){
+ const matches=list.filter(a=>a.id.split(':').pop()===ticket)
+ if(matches.length===1&&!s.scanning){
+ const a=matches[0];server=a.server;page=0;history.replaceState(null,'','#server='+encodeURIComponent(server));render()
+ if(a.b)manage(a.b.id);else openNew(list.findIndex(x=>x.id===a.id))
+ }else if(!s.scanning)$('error').textContent='未唯一匹配助手，请检查服务器连接和该助手的「本地脚本」权限。'
+}
+return d
+}catch(e){(drawer.open?$('problem'):$('error')).textContent=e.message}
+finally{if(op){busy=false;drawer.inert=false}else loading=false}
+}
+window.addEventListener('hashchange',()=>{if(drawer.open&&!busy)drawer.close();act()})
+act();setInterval(()=>act(),3000)
+</script></html>

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.db*
+*.sqlite*
+*.log
+*.zip
+.env*
+*.pem
+*.key
+*.json
+.vault/
