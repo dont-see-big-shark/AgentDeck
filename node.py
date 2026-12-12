@@ -3,7 +3,9 @@ import os,sys,json,time,threading,subprocess
 from pathlib import Path
 os.umask(0o077)
 root=Path(__file__).resolve().parent
-if os.name!='nt':
+standalone = (__name__=="__main__" and "--local" not in sys.argv and
+              root.name==".agentdeck" and (root/"settings.json").is_file())
+if standalone:
     os.environ.update(AGENTDECK_HOME=str(root),OPENBOT_CLI='/opt/OpenBot/app/resources/cli/openbot-cli.mjs')
 from core import *
 import worker
@@ -42,12 +44,7 @@ def apply(d):
 def supervise():
     lock=open(HOME/"supervisor.lock","ab")
     try:
-        if os.name=="nt":
-            import msvcrt
-            msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
-        else:
-            import fcntl
-            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        lock_file(lock)
     except OSError: return
     version=(root/'node.py').stat().st_mtime_ns
     pool={}
@@ -58,16 +55,19 @@ def supervise():
         with db() as c:
             ids=[r[0] for r in c.execute("SELECT id FROM bots WHERE mode!='off' AND length(secret)>0")]
         for i in ids:
-            if os.name=="nt" and get("node:"+str(i)): continue
+            if get("node:"+str(i)): continue
             if i not in pool or not pool[i].is_alive():
                 pool[i]=threading.Thread(target=worker.run,args=(i,),daemon=True)
                 pool[i].start()
         time.sleep(4)
 if __name__=="__main__":
+    if not standalone and sys.argv[1:] not in ([],["--local"]): raise SystemExit("Remote installation required")
     init()
-    if os.name!='nt':
+    if standalone:
         cfg=json.loads((root/'settings.json').read_text())
-        os.environ["DECK_COMMAND"]=json.dumps(cfg["command"])
+        import core
+        core.NODE_COMMAND=cfg["command"]
+        if not core.NODE_COMMAND: raise SystemExit("Missing node command")
     if sys.argv[1:]==["sync"]: apply(json.load(sys.stdin))
     elif sys.argv[1:]==["check"]:
         who={a['id'] for a in cli(['list'])['agents']}

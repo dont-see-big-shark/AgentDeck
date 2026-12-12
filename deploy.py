@@ -83,7 +83,6 @@ def migrate(server):
         if not rows: return sync(server)
         if not get("enabled:"+server): install(server)
         check(server,rows)
-        import msvcrt
         for b in rows:
             i=b["id"]
             if get("delivery:"+str(i),"null")!="null": raise Issue("仍有任务在执行")
@@ -91,7 +90,7 @@ def migrate(server):
             with open(HOME/f"{i}.lock","ab") as f:
                 for _ in range(35):
                     try:
-                        msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
+                        lock_file(f)
                         break
                     except OSError: time.sleep(1)
                 else:

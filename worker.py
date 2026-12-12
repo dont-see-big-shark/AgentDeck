@@ -1,8 +1,7 @@
 """One independent long poller per bot. No messages pass through the dashboard."""
 from core import *
-import uuid
-if os.name=="nt": import msvcrt
-else: import fcntl
+import uuid,core
+
 from roster import context,group_answer,profile
 
 def allowed(b,m):
@@ -168,15 +167,14 @@ def deliver(b,t,mid,extra,stamp,data,allow_tags=False):
 def run(i):
     lock=open(HOME/f"{i}.lock","ab")
     try:
-        if os.name=="nt": msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
-        else: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        lock_file(lock)
     except OSError: return
     while True:
         b=bot(i)
         if b["mode"]=="off" or get("node:"+str(i)): return
         change(i,tick=now())
         try:
-            t=(protect(b["secret"],True) if os.name=="nt" else b["secret"]).decode()
+            t=(protect(b["secret"],True) if not core.NODE_COMMAND else b["secret"]).decode()
             resume(i,t)
             updates=tg(t,"getUpdates",offset=b["pos"],timeout=5,allowed_updates=["my_chat_member","message"])
             if b["note"] in ("等待连接","Telegram 连接失败","平台限流，请稍后重试") and get("delivery:"+str(i),"null")=="null": change(i,note="已连接")

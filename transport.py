@@ -1,4 +1,4 @@
-﻿from core import *
+from core import *
 from remote import profiles
 import shlex,socket
 def execute(server,cmd,payload=b''):
@@ -6,12 +6,12 @@ def execute(server,cmd,payload=b''):
     if cfg.get("kind")=="docker":
         dest=cfg['user']+'@'+cfg['host']
         if not re.fullmatch(r'[\w.]+[\w.-]*@[\w.][\w.-]*',dest): raise Issue("服务器地址错误")
-        p=subprocess.run(['ssh','-T','-oBatchMode=yes','-oStrictHostKeyChecking=yes','-oConnectTimeout=7','-oClearAllForwardings=yes','-oForwardAgent=no',dest,cmd],input=payload,capture_output=True,timeout=50,creationflags=subprocess.CREATE_NO_WINDOW)
+        p=subprocess.run(['ssh','-T','-oBatchMode=yes','-oStrictHostKeyChecking=yes','-oConnectTimeout=7','-oClearAllForwardings=yes','-oForwardAgent=no',dest,cmd],input=payload,capture_output=True,timeout=50,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         if p.returncode: raise Issue('远端执行失败 '+str(p.returncode))
         return p.stdout
     sys.path.insert(0,str(HOME/'lib')) if str(HOME/'lib') not in sys.path else None
     import paramiko
-    pw=(Path(os.environ["APPDATA"])/"OpenBot/agent-api-keys/.vault"/ROOT.parent.name/cfg["key"]).read_text().strip()
+    pw=(OPENBOT/"agent-api-keys/.vault"/ROOT.parent.name/cfg["key"]).read_text().strip()
     with socket.socket(socket.AF_INET6) as sock,paramiko.SSHClient() as c:
         c.load_system_host_keys(str(Path.home()/'.ssh/known_hosts'))
         sock.settimeout(10)

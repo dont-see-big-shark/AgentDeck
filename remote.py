@@ -1,10 +1,10 @@
 """Known OpenBot hosts only. Never interpolate chat text into remote commands."""
-from core import HOME, ROOT, Issue, json, os, Path, sys, re
+from core import OPENBOT, HOME, ROOT, Issue, json, os, Path, sys, re
 import socket, time, shlex, subprocess
 
 def peers():
     try:
-        p=subprocess.run(["tailscale","status","--json"],capture_output=True,timeout=6,creationflags=subprocess.CREATE_NO_WINDOW)
+        p=subprocess.run(["tailscale","status","--json"],capture_output=True,timeout=6,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         nodes=json.loads(p.stdout)["Peer"].values()
         return {n["HostName"]:n["Online"] for n in nodes}
     except Exception: return {}
@@ -24,7 +24,7 @@ def ssh_cli(cfg,args,prompt):
     try:
         p=subprocess.run(["ssh","-T","-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=7",
             "-o","ClearAllForwardings=yes","-o","ForwardAgent=no",(dest+"@" if dest else "")+host,prefix+command],
-            input=(prompt or "").encode(),capture_output=True,timeout=24,creationflags=subprocess.CREATE_NO_WINDOW)
+            input=(prompt or "").encode(),capture_output=True,timeout=24,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
     except Exception: raise Issue("SSH 不可用或连接超时") from None
     if p.returncode==255:
         if b"Host key" in p.stderr or b"host key" in p.stderr: raise Issue("请先核实 SSH 主机身份")
@@ -43,7 +43,7 @@ def servers():
     hosts=profiles()
     names=list(hosts)
     try:
-        for s in json.loads((Path(os.environ["APPDATA"])/"OpenBot/openbot-remote-servers-v1.json").read_text("utf-8-sig"))["servers"]:
+        for s in json.loads((OPENBOT/"openbot-remote-servers-v1.json").read_text("utf-8-sig"))["servers"]:
             if s["name"] not in names: names.append(s["name"])
     except (KeyError,OSError,ValueError): pass
     return [{"name":"本机","ready":True}]+[{"name":n,"ready":n in hosts} for n in names]
@@ -62,7 +62,7 @@ def call(server,args,prompt=None):
     try:
         import paramiko
         host=cfg["host"]
-        pw=(Path(os.environ["APPDATA"])/"OpenBot/agent-api-keys/.vault"/ROOT.parent.name/cfg["key"]).read_text().strip()
+        pw=(OPENBOT/"agent-api-keys/.vault"/ROOT.parent.name/cfg["key"]).read_text().strip()
         with socket.socket(socket.AF_INET6) as sock, paramiko.SSHClient() as c:
             c.load_system_host_keys(str(Path.home()/".ssh/known_hosts"))
             sock.settimeout(9)

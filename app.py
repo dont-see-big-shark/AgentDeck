@@ -120,7 +120,7 @@ def view():
     for b in bots:
         i=str(b["id"])
         n=get("node:"+i)
-        b["node"]=n or "Windows"
+        b["node"]=n or SYSTEM
         b["canDeploy"]=not n and b["agent"].startswith("remote:") and b["agent"].split(":")[1] in remote.profiles()
         b["state"]="配置待同步" if n and get("ack:"+i)!=get("rev:"+i,0) else "状态待更新" if n and now()-get("sync:"+n,0)>100 else "独立运行" if n else "本机运行"
         if b["state"]=="独立运行" and (b["mode"]=="off" or now()-b["tick"]>110): b["state"]="已暂停" if b["mode"]=="off" else "心跳过期"
@@ -281,7 +281,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__=="__main__":
     server=ThreadingHTTPServer(("127.0.0.1",18764),Handler)
     init()
-    subprocess.Popen([sys.executable,str(ROOT/"node.py")],creationflags=subprocess.CREATE_NO_WINDOW)
+    subprocess.Popen([sys.executable,str(ROOT/"node.py"),"--local"],start_new_session=not WINDOWS,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
     for n in remote.profiles():
         threading.Thread(target=deploy.loop,args=(n,),daemon=True).start()
     for b in view()["bots"]:

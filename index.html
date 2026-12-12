@@ -93,7 +93,7 @@ function openNew(i){
 const a=list[i];if(!a||a.b)return
 selected=a
 const available=s.bots.filter(b=>b.agent.startsWith('external:'))
-show('创建 Telegram 机器人','<h3>'+esc(a.server)+'　/　'+esc(a.name)+'</h3><p>该助手将使用独立的 Telegram 身份。'+(a.server==='本机'?'在 Windows 运行。':'已启用独立运行的服务器会自动保存此机器人的专用凭据，服务器管理员可读取。')+'</p><label class="field" for="accountChoice">Telegram 账号</label><select id="accountChoice" onchange="preview()"><option value="new">新建机器人</option>'+available.map(b=>'<option value="'+b.id+'">复用 @'+esc(b.username)+'</option>').join('')+'</select><div id="newUser"><label class="field" for="username">机器人用户名</label><input id="username" maxlength="32" oninput="preview()" value="Deck_'+crypto.randomUUID().slice(0,8)+'_bot"><p>可修改，需以 bot 结尾。</p></div><div class="notice" id="preview"></div><button class="primary" id="create" onclick="create()"></button><p>绑定后默认仅观察。你可以在「管理」中设置回复权限。</p>')
+show('创建 Telegram 机器人','<h3>'+esc(a.server)+'　/　'+esc(a.name)+'</h3><p>该助手将使用独立的 Telegram 身份。'+(a.server==='本机'?'在管理端本机运行。':'已启用独立运行的服务器会自动保存此机器人的专用凭据，服务器管理员可读取。')+'</p><label class="field" for="accountChoice">Telegram 账号</label><select id="accountChoice" onchange="preview()"><option value="new">新建机器人</option>'+available.map(b=>'<option value="'+b.id+'">复用 @'+esc(b.username)+'</option>').join('')+'</select><div id="newUser"><label class="field" for="username">机器人用户名</label><input id="username" maxlength="32" oninput="preview()" value="Deck_'+crypto.randomUUID().slice(0,8)+'_bot"><p>可修改，需以 bot 结尾。</p></div><div class="notice" id="preview"></div><button class="primary" id="create" onclick="create()"></button><p>绑定后默认仅观察。你可以在「管理」中设置回复权限。</p>')
 preview()
 }
 function preview(){

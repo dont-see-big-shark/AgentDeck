@@ -1,12 +1,46 @@
-"""Local state, Telegram and Windows credential storage."""
+"""Local state, Telegram and local credential storage."""
 import os, sys, time, json, secrets, sqlite3, subprocess, urllib.request, urllib.error, ctypes, re
 from pathlib import Path
 from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parent
-HOME = Path(os.getenv("AGENTDECK_HOME") or Path(os.environ["LOCALAPPDATA"])/"AgentDeck")
-CLI = Path(os.getenv("OPENBOT_CLI") or Path(os.environ["LOCALAPPDATA"])/"Programs/OpenBot/resources/cli/openbot-cli.mjs")
-HOME.mkdir(parents=True, exist_ok=True)
+import shutil
+WINDOWS = os.name == "nt"
+MAC = sys.platform == "darwin"
+SYSTEM = "Windows" if WINDOWS else "macOS" if MAC else "Linux"
+user = Path.home()
+support = user/"Library/Application Support"
+local = Path(os.getenv("LOCALAPPDATA") or user/"AppData/Local")
+data = local/"AgentDeck" if WINDOWS else support/"AgentDeck" if MAC else Path(os.getenv("XDG_DATA_HOME") or user/".local/share")/"agentdeck"
+config = Path(os.getenv("APPDATA") or user/"AppData/Roaming") if WINDOWS else support if MAC else Path(os.getenv("XDG_CONFIG_HOME") or user/".config")
+OPENBOT = Path(os.getenv("OPENBOT_CONFIG_DIR") or config/"OpenBot")
+HOME = Path(os.getenv("AGENTDECK_HOME") or data).expanduser().absolute()
+if not WINDOWS:
+    os.umask(0o077)
+HOME.mkdir(mode=0o700,parents=True,exist_ok=True)
+if not WINDOWS and (HOME.is_symlink() or HOME.stat().st_uid!=os.getuid() or HOME.stat().st_mode & 0o077):
+    raise SystemExit("AgentDeck needs a private data directory owned by you (0700): "+str(HOME))
+
+def cli_command():
+    custom=os.getenv("OPENBOT_CLI")
+    if custom:
+        path=str(Path(custom).expanduser())
+        return ["node",path] if path.endswith((".mjs",".js",".cjs")) else [path]
+    bundles=[local/"Programs/OpenBot/resources"] if WINDOWS else (
+        [Path("/Applications/OpenBot.app/Contents/Resources"),user/"Applications/OpenBot.app/Contents/Resources"] if MAC
+        else [Path("/opt/OpenBot/app/resources"),Path("/opt/OpenBot/resources"),Path("/usr/lib/openbot/resources")])
+    for base in bundles:
+        script=base/"cli/openbot-cli.mjs"
+        if script.is_file(): return ["node",str(script)]
+    return [shutil.which("openbot-cli") or "openbot-cli"]
+
+def lock_file(f):
+    if WINDOWS:
+        import msvcrt
+        msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
+    else:
+        import fcntl
+        fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
 
 class Issue(Exception): pass
 
@@ -52,6 +86,28 @@ def audit(i,room,actor,kind,msg=0,parent=0):
 class Blob(ctypes.Structure):
     _fields_=[("size",ctypes.c_uint32),("ptr",ctypes.c_void_p)]
 def protect(data,decode=False):
+    if not WINDOWS:
+        try:
+            from cryptography.fernet import Fernet, InvalidToken
+        except ImportError:
+            raise Issue("请先安装 requirements.txt 中的 cryptography") from None
+        key=HOME/"credentials.key"
+        try:
+            if not decode and not key.exists():
+                # Link a complete key atomically. Never overwrite a concurrent creator.
+                import tempfile
+                with tempfile.NamedTemporaryFile(dir=HOME) as tmp:
+                    tmp.write(Fernet.generate_key())
+                    tmp.flush()
+                    os.fsync(tmp.fileno())
+                    try: os.link(tmp.name,key)
+                    except FileExistsError: pass
+            if key.is_symlink() or not key.is_file() or key.stat().st_uid!=os.getuid() or key.stat().st_mode & 0o077:
+                raise Issue("凭据密钥缺失或权限错误，需要 0600")
+            box=Fernet(key.read_bytes())
+            return box.decrypt(data) if decode else box.encrypt(data)
+        except (OSError,InvalidToken,ValueError):
+            raise Issue("本机凭据保护失败，请核对原密钥和数据目录") from None
     buf=ctypes.create_string_buffer(data)
     src=Blob(len(data),ctypes.addressof(buf))
     dst=Blob()
@@ -65,7 +121,7 @@ def protect(data,decode=False):
 def manager():
     path=os.getenv("TELEGRAM_MANAGER_FILE")
     if not path:
-        root=Path(os.environ["APPDATA"])/"OpenBot/agent-api-keys/.vault"/ROOT.parent.name
+        root=OPENBOT/"agent-api-keys/.vault"/ROOT.parent.name
         path=root/"TELEGRAM_MANAGER_TOKEN"
         if not path.is_file() and (HOME/"manager.path").is_file():
             path=(HOME/"manager.path").read_text(encoding="utf8").strip()
@@ -86,10 +142,11 @@ def tg(token,method,**args):
     if not res.get("ok"): raise Issue("Telegram 未接受请求")
     return res["result"]
 
+NODE_COMMAND = None
+
 def cli(args,prompt=None):
-    command=["node",str(CLI)]
-    if os.name!="nt":
-        command=json.loads(os.environ["DECK_COMMAND"])
+    command=NODE_COMMAND or cli_command()
+    if NODE_COMMAND:
         if len(args)>1 and args[1].startswith("remote:"):
             args=[args[0],args[1].split(":",2)[2],*args[2:]]
     if len(args)>1 and args[1].startswith("remote:"):
