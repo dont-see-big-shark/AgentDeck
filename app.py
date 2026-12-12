@@ -278,10 +278,17 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(result)
         except Issue as e: self.reply({"problem":str(e)},400)
         except Exception: self.reply({"problem":"操作失败，请检查绑定状态"},400)
+class LoopbackServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # No hostname or reverse DNS lookup needed for a loopback-only UI.
+        from socketserver import TCPServer
+        TCPServer.server_bind(self)
+        self.server_name,self.server_port=self.server_address[:2]
+
 if __name__=="__main__":
-    server=ThreadingHTTPServer(("127.0.0.1",18764),Handler)
+    server=LoopbackServer(("127.0.0.1",18764),Handler)
     init()
-    subprocess.Popen([sys.executable,str(ROOT/"node.py"),"--local"],start_new_session=not WINDOWS,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+    subprocess.Popen([sys.executable,str(ROOT/"node.py"),"--local"],start_new_session=not WINDOWS,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=None if os.getenv("AGENTDECK_DIAGNOSTICS") else subprocess.DEVNULL,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
     for n in remote.profiles():
         threading.Thread(target=deploy.loop,args=(n,),daemon=True).start()
     for b in view()["bots"]:
